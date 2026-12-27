@@ -1,0 +1,1 @@
+import{c as e}from"./apiClient-CXelWaOK.js";import{n as t}from"./chunk-OB3PAWPO-CeC37VCV.js";import{o as n,r}from"./index-jp361ihF.js";var i=e();function a({to:e,...a}){let{base:o}=n();return(0,i.jsx)(t,{...a,to:r(e,o)})}export{a as t};

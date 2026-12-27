@@ -1,0 +1,11 @@
+.payment-page { min-height:100vh; background:#fff9f5; padding:24px clamp(16px,4vw,64px); }
+.payment-page header { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.payment-brand { font-size:30px; font-weight:850; color:#ff5900; text-decoration:none; }
+.payment-intro { margin:40px 0 24px; }
+.payment-intro>span { color:#d94c00; font-weight:700; font-size:13px; }
+.payment-intro h1 { font-size:clamp(28px,4vw,44px); margin:12px 0; }
+.payment-summary { display:flex; justify-content:space-between; gap:24px; margin-bottom:20px; }
+.payment-summary>p { max-width:520px; }
+.payment-checkout { display:block; width:100%; height:1200px; border:1px solid #ffdbc7; border-radius:20px; background:white; }
+.payment-fallback { margin:16px 0; }
+@media(max-width:600px) { .payment-summary { display:block; } .payment-checkout { height:1500px; } }

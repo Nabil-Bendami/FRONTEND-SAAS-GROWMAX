@@ -40,3 +40,4 @@ Le français est la langue par défaut. Les libellés partagés et la navigation
 Voir `GLOBAL_DATABASE_CONNECTIVITY_AUDIT.md` à la racine pour les actions vérifiées, partielles, bloquées et non testées. Les opérations externes nécessitent leur configuration fournisseur ; les paiements d’abonnement utilisent encore une page legacy. Le rapport ne certifie pas une connexion à 100 %.
 # FRONTEND-SAAS-GROWMAX
 # FRONTEND-SAAS-GROWMAX
+# FRONTEND-SAAS-GROWMAX

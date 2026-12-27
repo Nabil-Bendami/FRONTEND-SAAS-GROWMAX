@@ -1,0 +1,95 @@
+/* GrowMax Connect channels (WhatsApp Cloud, Instagram, Messenger) — same visual language as extensions.css. */
+.ch-heading { margin: 4px 0 -8px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.ch-hint { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+.ch-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* Inbox call to action */
+.ch-inbox { display: flex; align-items: center; gap: 18px; padding: 24px 26px; background: linear-gradient(135deg, #fff4ea, #fffaf6); }
+.ch-inbox-icon { flex: 0 0 56px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: var(--surface); color: var(--primary); box-shadow: var(--shadow-raised-sm); }
+.ch-inbox-text { flex: 1; min-width: 0; }
+.ch-inbox-text strong { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 16px; }
+.ch-inbox-text p { margin: 4px 0 0; color: var(--text-secondary); font-size: 13.5px; }
+.ch-unassigned { padding: 3px 10px; border-radius: 999px; background: #dc2743; color: #fff; font-size: 11.5px; font-weight: 700; }
+
+/* Channel cards */
+.ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.ch-card { display: flex; align-items: center; gap: 16px; padding: 24px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.ch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised-lg); }
+.ch-icon { flex: 0 0 52px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; color: #fff; }
+.ch-icon.whatsapp { background: #25d366; }
+.ch-icon.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.ch-icon.messenger { background: linear-gradient(135deg, #0099ff, #a033ff); }
+.ch-icon.large { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 18px; }
+.ch-meta { flex: 1; min-width: 0; display: grid; gap: 8px; justify-items: start; }
+.ch-meta strong { font-size: 16px; }
+.ch-card .button { flex-shrink: 0; }
+
+/* Channel page */
+.ch-alert { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 16px 18px; border-radius: 16px; background: #eff6ff; color: #1e40af; font-size: 14px; line-height: 1.6; }
+.ch-alert svg { flex-shrink: 0; margin-top: 2px; }
+.ch-connect h2 { margin: 0 0 8px; font-size: 22px; }
+.ch-success { margin: 12px 0 6px; font-size: 21px; }
+.ch-details { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; margin-top: 22px; }
+.ch-details dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0; }
+.ch-details dt { color: var(--text-secondary); font-size: 14px; }
+.ch-details dd { margin: 0; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.ch-qr { display: grid; justify-items: center; gap: 10px; width: 220px; text-align: center; }
+.ch-qr img { width: 176px; height: 176px; border-radius: 16px; border: 1px solid var(--border); background: #fff; padding: 8px; }
+.ch-qr-placeholder { width: 176px; height: 176px; display: grid; place-items: center; border-radius: 16px; border: 1px dashed var(--border); color: var(--text-secondary); }
+.ch-qr p { margin: 0; color: var(--text-secondary); font-size: 12.5px; line-height: 1.5; }
+.ch-link { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.ch-link a { color: var(--primary-dark); font-weight: 600; overflow-wrap: anywhere; }
+.ch-link .icon-btn { width: 34px; height: 34px; }
+.ch-actions { justify-content: flex-start; margin-top: 24px; }
+.ch-danger { color: #a52a20; border-color: #f3c2bb; }
+.ch-danger:hover { background: #fff1ef; border-color: #a52a20; }
+.ch-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; width: 100%; }
+.ch-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.ch-steps li i { flex: 0 0 26px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #f2f2f3; color: #fff; font-style: normal; box-shadow: inset 0 0 0 2px #dcdad7; }
+.ch-steps li.done i { background: #12a150; box-shadow: none; }
+.ch-steps li strong { display: block; font-size: 14px; }
+.ch-steps li small { color: var(--text-secondary); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  .ch-inbox { flex-direction: column; align-items: stretch; text-align: center; }
+  .ch-inbox-text strong { justify-content: center; }
+  .ch-inbox .button { justify-content: center; }
+  .ch-details { grid-template-columns: 1fr; }
+  .ch-qr { width: 100%; }
+}
+@media (max-width: 680px) {
+  .ch-card { flex-direction: column; text-align: center; }
+  .ch-meta { justify-items: center; }
+  .ch-card .button, .ch-actions > * { width: 100%; justify-content: center; }
+  .ch-connect { text-align: center; }
+  .ch-connect .ch-icon.large { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .ch-card { transition: none; } .ch-card:hover { transform: none; } }
+.inbox-workspace { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); min-height: 620px; padding: 0; overflow: hidden; }
+.inbox-list { border-right: 1px solid var(--border); overflow-y: auto; }
+.inbox-list-head, .inbox-thread > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border-bottom: 1px solid var(--border); }
+.inbox-list button { width: 100%; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 14px 18px; border: 0; border-bottom: 1px solid var(--border); background: transparent; text-align: left; }
+.inbox-list button.active, .inbox-list button:hover { background: var(--surface-soft); }
+.inbox-list button > span:nth-child(2), .inbox-thread header > div { display: grid; gap: 4px; min-width: 0; }
+.inbox-list small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.inbox-list button > i { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; background: var(--primary); color: white; font-style: normal; font-size: 11px; }
+.inbox-thread { min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.inbox-messages { min-height: 400px; max-height: 520px; padding: 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fffaf6; }
+.inbox-message { align-self: flex-start; max-width: min(78%, 620px); padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: white; border: 1px solid var(--border); }
+.inbox-message.outbound { align-self: flex-end; border-radius: 16px 16px 4px; background: #ffe8d8; }
+.inbox-message p { margin: 0 0 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inbox-message small { color: var(--muted); font-size: 10px; }
+.inbox-compose { display: flex; align-items: flex-end; gap: 12px; padding: 16px; border-top: 1px solid var(--border); }
+.inbox-compose textarea { flex: 1; min-height: 48px; max-height: 130px; }
+@media (max-width: 800px) { .inbox-workspace { grid-template-columns: 1fr; } .inbox-list { max-height: 280px; border-right: 0; border-bottom: 1px solid var(--border); } }
+
+.template-editor { display: grid; gap: 22px; }
+.template-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.template-wide { grid-column: 1 / -1; }
+.template-preview { padding: 18px; border-radius: 18px; background: #f4faf5; }
+.template-preview > strong { display: block; margin-bottom: 12px; font-size: 13px; color: var(--text-secondary); }
+.template-preview p { max-width: 620px; margin: 0; padding: 14px 16px; border-radius: 16px 16px 4px; background: #dcf8c6; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.template-preview p small { display: block; margin-top: 8px; color: #637064; }
+.template-list { overflow-x: auto; }
+.template-body { max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) { .template-fields { grid-template-columns: 1fr; } .template-wide { grid-column: auto; } }

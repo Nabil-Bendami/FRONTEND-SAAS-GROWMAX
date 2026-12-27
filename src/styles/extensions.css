@@ -1,0 +1,173 @@
+/* Extensions module: catalogue, detail workflow and configuration panels.
+   Shares the workspace design language (see stock.css): large radii, warm hairlines, one orange accent. */
+.ext-page { display: grid; gap: 22px; padding-bottom: 3rem; }
+.ext-page .page-header { margin-bottom: 0; }
+.ext-page .page-header h1 { text-transform: uppercase; font-size: clamp(28px, 3.4vw, 46px); letter-spacing: 0.02em; }
+.ext-page .page-header .eyebrow { letter-spacing: 0.14em; }
+.ext-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.ext-head > .page-header { flex: 1; min-width: 260px; }
+.ext-head-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 6px; }
+.ext-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.ext-stat { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--surface-soft); font-size: 13px; color: var(--text-secondary); }
+.ext-stat strong { font-size: 15px; color: var(--text-primary); }
+
+/* Status badge with a leading dot: ● Activée / ○ Désactivée */
+.ext-status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; background: #f3ede8; color: #655d57; }
+.ext-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+.ext-status.installed { background: #ecfdf3; color: #166534; }
+.ext-status.setup { background: #fff4e5; color: #9a4a00; }
+.ext-status.attention { background: #fff1ef; color: #a52a20; }
+.ext-status.disabled::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+
+/* Catalogue toolbar */
+.ext-toolbar { padding: 24px 26px; display: grid; gap: 18px; }
+.ext-search { display: flex; align-items: center; gap: 12px; padding: 4px 18px; border-radius: 16px; background: var(--surface-soft); box-shadow: var(--shadow-inset); color: var(--text-secondary); }
+.ext-search input { flex: 1; min-width: 0; border: 0; background: none; box-shadow: none; padding: 14px 0; font-size: 15px; }
+.ext-search input:focus { outline: none; }
+.ext-search:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ext-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.ext-pills button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font: inherit; font-weight: 600; font-size: 13.5px; color: var(--text-secondary); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
+.ext-pills button:hover { border-color: var(--primary); color: var(--primary-dark); }
+.ext-pills button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ext-pills button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ext-pills .sep { width: 1px; background: var(--border); margin: 6px 4px; }
+
+/* Catalogue cards */
+.ext-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; align-items: stretch; }
+.ext-card { display: flex; flex-direction: column; gap: 12px; padding: 26px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.ext-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-raised-lg); border-color: #ffc9ad; }
+.ext-card:focus-within { border-color: var(--primary); }
+.ext-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.ext-icon { flex: 0 0 52px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: #fff2e9; color: var(--primary); transition: background 0.18s, color 0.18s; }
+.ext-card:hover .ext-icon, .ext-icon.active { background: var(--primary); color: #fff; }
+.ext-card h2 { margin: 6px 0 0; font-size: 19px; line-height: 1.25; }
+.ext-card > p { margin: 0; color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ext-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.ext-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: var(--surface-soft); font-size: 12.5px; font-weight: 600; color: var(--primary-dark); }
+.ext-price { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.ext-condition { margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff7ec; color: #9a4a00; font-size: 13px; line-height: 1.5; }
+.ext-card-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ext-card-foot .button { flex: 1; justify-content: center; }
+.ext-card-foot .ext-settings { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); }
+.ext-card-foot .ext-settings:hover { color: var(--primary-dark); border-color: var(--primary); }
+.ext-empty { text-align: center; padding: 40px 24px; color: var(--text-secondary); }
+
+/* Detail page */
+.ext-back { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--primary-dark); font-size: 13px; font-weight: 700; }
+.ext-detail-head .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.ext-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+.ext-step { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+.ext-step.current { border-color: var(--primary); background: #fff7f0; box-shadow: var(--shadow-raised-sm); }
+.ext-step.done { border-color: #a7e8c4; background: #f0fdf5; }
+.ext-step i { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; background: #f2f2f3; color: #8b8782; font-style: normal; font-weight: 700; transition: background 0.2s, color 0.2s; }
+.ext-step.current i { background: var(--primary); color: #fff; }
+.ext-step.done i { background: #12a150; color: #fff; }
+.ext-step strong { display: block; font-size: 15px; }
+.ext-step small { color: var(--text-secondary); font-size: 12.5px; }
+
+.ext-layout { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+.ext-column { display: grid; gap: 22px; min-width: 0; }
+.ext-panel { padding: 28px; min-width: 0; }
+.ext-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.ext-panel-head h2 { margin: 0 0 6px; font-size: 21px; }
+.ext-panel-head p, .ext-panel > p.hint { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.ext-panel-head .badge { white-space: nowrap; }
+.ext-stage { color: var(--primary-dark); font-weight: 700; font-size: 13.5px; margin: 0 0 6px; }
+
+/* Forms inside panels */
+.ext-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+.ext-fields legend { grid-column: 1 / -1; padding: 0; margin-bottom: 4px; font-size: 15px; font-weight: 700; }
+.ext-fields > label, .ext-fields > .field { display: grid; gap: 8px; min-width: 0; font-weight: 600; font-size: 14px; }
+.ext-fields > .full, .ext-fields > label:has(textarea), .ext-fields > label:has([type='file']), .ext-fields > .ext-checks, .ext-fields > .ext-actions, .ext-fields > p, .ext-fields > .ext-operator { grid-column: 1 / -1; }
+.ext-fields input, .ext-fields select, .ext-fields textarea { width: 100%; min-width: 0; font-weight: 400; }
+.ext-fields textarea { min-height: 130px; resize: vertical; font: inherit; }
+.ext-fields input[type='color'] { width: 72px; height: 46px; padding: 4px; border-radius: 12px; cursor: pointer; }
+.ext-drop { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; border: 2px dashed var(--border); background: #fffaf6; color: var(--text-secondary); font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.ext-drop:hover, .ext-drop:focus-within { border-color: var(--primary); background: #fff4ea; }
+.ext-drop svg { color: var(--primary); flex-shrink: 0; }
+.ext-fields input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary); }
+.ext-fields > p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; font-weight: 400; }
+.ext-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+.ext-checks { border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: grid; gap: 10px; }
+.ext-checks legend { font-size: 14px; font-weight: 700; padding: 0 6px; }
+.ext-checks label { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; }
+.ext-checks input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary); }
+.ext-variant { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; padding: 14px; border-radius: 14px; background: var(--surface-soft); }
+.ext-variant label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.ext-operator { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.ext-operator:last-of-type { border-bottom: 0; }
+.ext-total { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--text-secondary); }
+.ext-total strong { color: var(--text-primary); }
+.ext-feedback { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 14px 18px; margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.ext-feedback.success { background: #ecfdf3; color: #166534; }
+.ext-feedback.error { background: #fff1ef; color: #a52a20; }
+.ext-notice { display: grid; gap: 12px; justify-items: start; padding: 16px 18px; border-radius: 16px; background: #fff7ec; color: #9a4a00; font-size: 14px; line-height: 1.5; }
+.ext-notice a { color: var(--primary-dark); font-weight: 700; }
+
+/* Records list */
+.ext-records { display: grid; gap: 10px; max-height: 420px; overflow: auto; padding-inline-end: 4px; }
+.ext-record { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); transition: background 0.15s; }
+.ext-record:hover { background: #fffaf6; }
+.ext-record .ext-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 14px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.ext-record strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.ext-record small { color: var(--text-secondary); font-size: 12.5px; white-space: nowrap; }
+.ext-record .button { padding: 8px 14px; font-size: 13px; }
+.ext-records-note { margin: 12px 0 0; color: var(--text-secondary); font-size: 12.5px; }
+
+/* "Use the extension" call to action */
+.ext-operate { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 22px 24px; border-radius: 20px; background: linear-gradient(135deg, #fff4ea, #fffaf6); border: 1px solid #ffe2cf; }
+.ext-operate h3 { margin: 0 0 4px; font-size: 16px; }
+.ext-operate p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+.ext-operate .button { white-space: normal; text-align: start; }
+
+/* Aside: status/action card and checklist */
+.ext-aside { display: grid; gap: 22px; position: sticky; top: 92px; }
+.ext-aside-card { padding: 26px; display: grid; gap: 14px; justify-items: start; }
+.ext-aside-card .ext-icon { width: 60px; height: 60px; border-radius: 18px; }
+.ext-aside-card h2, .ext-aside-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.ext-aside-card > p { margin: 0; color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; }
+.ext-aside-card dl { display: grid; grid-template-columns: 1fr auto; gap: 12px; width: 100%; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.ext-aside-card dt { color: var(--text-secondary); font-size: 13.5px; }
+.ext-aside-card dd { margin: 0; font-weight: 700; text-align: end; font-size: 14px; }
+.ext-aside-card .ext-aside-actions { display: grid; gap: 10px; width: 100%; padding-top: 6px; }
+.ext-aside-card .ext-aside-actions .button { width: 100%; justify-content: center; }
+.ext-needs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; width: 100%; }
+.ext-needs li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.5; color: var(--text-primary); }
+.ext-needs li svg { flex-shrink: 0; margin-top: 2px; color: var(--primary); }
+.ext-note { padding: 16px 18px; border-radius: 16px; background: #fff7f0; color: var(--primary-dark); font-size: 13px; line-height: 1.6; }
+
+/* Finance panels (invoices / credit) keep their component but inherit the new panel look */
+.extension-finance { display: grid; gap: 16px; }
+.extension-finance-record { padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; overflow-wrap: anywhere; }
+.extension-finance-record summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.extension-finance-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.extension-finance-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+.extension-finance input:not([type='checkbox']) { max-width: 100%; min-width: 0; }
+.extension-finance nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.extension-finance .extension-fields { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.extension-finance .extension-fields legend { grid-column: 1 / -1; font-weight: 700; margin-bottom: 4px; }
+.extension-finance .extension-fields label, .extension-finance .field { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.extension-finance .extension-checks { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; }
+.extension-finance .extension-variant { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; padding: 12px; border-radius: 14px; background: var(--surface-soft); }
+.extension-finance .button.ghost { background: none; border: 1px solid transparent; color: var(--primary-dark); box-shadow: none; }
+.extension-finance .button.ghost:hover { border-color: var(--border); background: var(--surface-soft); }
+
+.ext-page button:disabled, .ext-page .button[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+@media (max-width: 1000px) {
+  .ext-layout { grid-template-columns: 1fr; }
+  .ext-aside { position: static; }
+  .ext-head-side { align-items: flex-start; }
+}
+@media (max-width: 680px) {
+  .ext-toolbar, .ext-panel, .ext-aside-card, .ext-card { padding: 20px; }
+  .ext-fields { grid-template-columns: 1fr; }
+  .ext-steps { grid-template-columns: 1fr; }
+  .ext-card-foot { flex-wrap: wrap; }
+  .ext-actions > .button, .ext-operate .button { width: 100%; justify-content: center; }
+  .ext-panel-head { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ext-card, .ext-step, .ext-pills button, .ext-icon { transition: none; }
+  .ext-card:hover { transform: none; }
+}
